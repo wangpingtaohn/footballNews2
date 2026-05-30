@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>琼甲足球联赛 - 注册</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>琼甲足球联赛</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news-list.html">资讯列表</a></li>
+                        <li><a href="members.html">成员列表</a></li>
+                        <li><a href="company.html">公司信息</a></li>
+                    </ul>
+                </nav>
+                <div class="user-area" id="userArea">
+                    <!-- 用户区域将通过JavaScript动态生成 -->
+                    <!-- 用户下拉菜单 -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-content" id="dropdownContent">
+                            <!-- 下拉菜单内容将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 注册表单 -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <h2 class="section-title">用户注册</h2>
+                <form class="auth-form" id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">姓名 *</label>
+                        <input type="text" id="registerName" name="name" required placeholder="请输入您的姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">密码 *</label>
+                        <input type="password" id="registerPassword" name="password" required placeholder="请输入密码">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">确认密码 *</label>
+                        <input type="password" id="registerConfirmPassword" name="confirmPassword" required placeholder="请再次输入密码">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerGender">性别 *</label>
+                        <select id="registerGender" name="gender" required>
+                            <option value="">请选择性别</option>
+                            <option value="男">男</option>
+                            <option value="女">女</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerAge">年龄 *</label>
+                        <input type="number" id="registerAge" name="age" required placeholder="请输入年龄" min="1" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerClub">所在俱乐部 *</label>
+                        <input type="text" id="registerClub" name="club" required placeholder="请输入所在俱乐部">
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPosition">场上位置 *</label>
+                        <select id="registerPosition" name="position" required>
+                            <option value="">请选择场上位置</option>
+                            <option value="门将">门将</option>
+                            <option value="后卫">后卫</option>
+                            <option value="中场">中场</option>
+                            <option value="前锋">前锋</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerJerseyNumber">球衣号码 *</label>
+                        <input type="number" id="registerJerseyNumber" name="jerseyNumber" required placeholder="请输入球衣号码" min="1" max="99">
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-full">注册</button>
+                    </div>
+                    <div class="form-links">
+                        <p>已有账号？<a href="login.html">立即登录</a></p>
+                    </div>
+                </form>
+                <div class="error-message" id="registerError" style="display: none;"></div>
+                <div class="success-message" id="registerSuccess" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>琼甲足球联赛</h3>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news-list.html">资讯列表</a></li>
+                        <li><a href="members.html">成员列表</a></li>
+                        <li><a href="company.html">公司信息</a></li>
+                    </ul>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2026 琼甲足球联赛组委会 版权所有</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录弹窗 -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-modal-content">
+            <div class="login-modal-header">
+                <h2>用户登录</h2>
+                <span class="login-modal-close" id="loginModalClose">&times;</span>
+            </div>
+            <div class="login-modal-body">
+                <form id="loginModalForm" class="login-modal-form">
+                    <div class="test-account-hint">
+                        <p><strong>测试账号：</strong></p>
+                        <p>管理员：用户名 <code>admin</code>，密码 <code>admin123</code></p>
+                        <p>普通用户：用户名 <code>zhangsan</code>，密码 <code>123456</code></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginModalName">用户名</label>
+                        <input type="text" id="loginModalName" name="name" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginModalPassword">密码</label>
+                        <input type="password" id="loginModalPassword" name="password" placeholder="请输入密码" required>
+                    </div>
+                    <div class="error-message" id="loginModalError" style="display: none;"></div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-full">登录</button>
+                    </div>
+                    <div class="form-links">
+                        <p>还没有账号？<a href="register.html">立即注册</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

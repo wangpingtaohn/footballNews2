@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>琼甲足球联赛 - 发布信息</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>琼甲足球联赛</h1>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news-list.html">资讯列表</a></li>
+                        <li><a href="members.html">成员列表</a></li>
+                        <li><a href="company.html">公司信息</a></li>
+                    </ul>
+                </nav>
+                <div class="user-area" id="userArea">
+                    <!-- 用户区域将通过JavaScript动态生成 -->
+                    <!-- 用户下拉菜单 -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-content" id="dropdownContent">
+                            <!-- 下拉菜单内容将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 发布信息表单 -->
+    <section class="publish-section">
+        <div class="container">
+            <div class="publish-container">
+                <h2 class="section-title">发布资讯</h2>
+                <form class="publish-form" id="publishForm">
+                    <div class="form-group">
+                        <label for="newsTitle">标题 *</label>
+                        <input type="text" id="newsTitle" name="title" required placeholder="请输入资讯标题">
+                    </div>
+                    <div class="form-group">
+                        <label for="newsContent">内容 *</label>
+                        <textarea id="newsContent" name="content" required placeholder="请输入资讯内容" rows="10"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsCover">封面图片</label>
+                        <div class="image-upload-container">
+                            <div class="image-preview" id="imagePreview">
+                                <span class="preview-placeholder">点击上传或拖拽图片到此处</span>
+                            </div>
+                            <input type="file" id="newsCover" name="cover" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-secondary" id="uploadBtn">选择图片</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="newsIsCarousel">是否轮播显示</label>
+                        <select id="newsIsCarousel" name="isCarousel">
+                            <option value="false">否</option>
+                            <option value="true">是</option>
+                        </select>
+                        <span class="form-hint">选择"是"将在首页轮播图中显示</span>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-full">发布资讯</button>
+                    </div>
+                </form>
+                <div class="error-message" id="publishError" style="display: none;"></div>
+                <div class="success-message" id="publishSuccess" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>琼甲足球联赛</h3>
+                </div>
+                <div class="footer-links">
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="news-list.html">资讯列表</a></li>
+                        <li><a href="members.html">成员列表</a></li>
+                        <li><a href="company.html">公司信息</a></li>
+                    </ul>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2026 琼甲足球联赛组委会 版权所有</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 登录弹窗 -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-modal-content">
+            <div class="login-modal-header">
+                <h2>用户登录</h2>
+                <span class="login-modal-close" id="loginModalClose">&times;</span>
+            </div>
+            <div class="login-modal-body">
+                <form id="loginModalForm" class="login-modal-form">
+                    <div class="test-account-hint">
+                        <p><strong>测试账号：</strong></p>
+                        <p>管理员：用户名 <code>admin</code>，密码 <code>admin123</code></p>
+                        <p>普通用户：用户名 <code>zhangsan</code>，密码 <code>123456</code></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginModalName">用户名</label>
+                        <input type="text" id="loginModalName" name="name" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginModalPassword">密码</label>
+                        <input type="password" id="loginModalPassword" name="password" placeholder="请输入密码" required>
+                    </div>
+                    <div class="error-message" id="loginModalError" style="display: none;"></div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-full">登录</button>
+                    </div>
+                    <div class="form-links">
+                        <p>还没有账号？<a href="register.html">立即注册</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
